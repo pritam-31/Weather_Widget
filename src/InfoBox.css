@@ -1,0 +1,218 @@
+.InfoBox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 12px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.cardContainer {
+  width: min(100%, 760px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.weatherCard {
+  width: 100%;
+  border-radius: 28px !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.22) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weatherCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(17, 24, 39, 0.28) !important;
+}
+
+.weatherCardMedia {
+  height: 240px;
+  transition: transform 0.5s ease;
+}
+
+.weatherCard:hover .weatherCardMedia {
+  transform: scale(1.04);
+}
+
+.weatherCardContent {
+  padding: 28px !important;
+}
+
+.weatherCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.weatherCity {
+  margin-bottom: 6px !important;
+  font-weight: 800 !important;
+  font-size: clamp(1.8rem, 4vw, 2.5rem) !important;
+  line-height: 1.1 !important;
+  background: linear-gradient(135deg, #374151 0%, #667eea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.weatherDescription {
+  text-transform: capitalize;
+  color: #5b6475;
+  font-size: 1rem !important;
+}
+
+.weatherIconWrap {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.14), rgba(118, 75, 162, 0.16));
+  color: #5b55ff;
+}
+
+.weatherHero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.weatherTemp {
+  font-size: clamp(2.8rem, 8vw, 4.6rem) !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  color: #111827;
+}
+
+.weatherChip {
+  min-height: 42px;
+  border-radius: 999px !important;
+  background: rgba(102, 126, 234, 0.1) !important;
+  color: #334155 !important;
+}
+
+.weatherChip .MuiChip-label {
+  padding-inline: 12px !important;
+  font-weight: 600;
+}
+
+.weatherStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.weatherStatCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(102, 126, 234, 0.1), rgba(255, 255, 255, 0.9));
+  border: 1px solid rgba(102, 126, 234, 0.12);
+}
+
+.weatherStatIcon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #667eea;
+  box-shadow: 0 8px 18px rgba(102, 126, 234, 0.16);
+}
+
+.weatherStatLabel,
+.weatherStatValue {
+  margin: 0;
+}
+
+.weatherStatLabel {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.weatherStatValue {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.weatherSummary {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+  line-height: 1.6 !important;
+}
+
+.weatherSummary b {
+  color: #4f46e5;
+}
+
+@media (max-width: 640px) {
+  .InfoBox {
+    padding: 8px;
+  }
+
+  .weatherCardMedia {
+    height: 190px;
+  }
+
+  .weatherCardContent {
+    padding: 20px !important;
+  }
+
+  .weatherCardHeader {
+    align-items: center;
+  }
+
+  .weatherIconWrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  .weatherStatsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .weatherCardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .weatherHero {
+    align-items: flex-start;
+  }
+
+  .weatherChip {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
